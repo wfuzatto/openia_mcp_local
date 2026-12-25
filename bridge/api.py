@@ -41,6 +41,30 @@ def create_app(queue, token, allowed, runner=None):
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
+        if request.url.path == "/" or request.url.path.startswith("/ui/"):
+            if not request.client or request.client.host not in allowed:
+                return JSONResponse({"detail": "forbidden"}, 403)
+            if request.method == "POST":
+                length = request.headers.get("content-length", "")
+                if "transfer-encoding" in request.headers or not length.isdecimal():
+                    return JSONResponse({"detail": "content_length_required"}, 411)
+                if len(length) > 6 or int(length) > 65536:
+                    return JSONResponse({"detail": "payload_too_large"}, 413)
+                if (
+                    request.headers.get("content-type", "").split(";")[0].lower()
+                    != "application/json"
+                ):
+                    return JSONResponse({"detail": "json_required"}, 415)
+            response = await call_next(request)
+            response.headers["Cache-Control"] = "no-store"
+            response.headers["X-Content-Type-Options"] = "nosniff"
+            response.headers["X-Frame-Options"] = "DENY"
+            response.headers["Referrer-Policy"] = "no-referrer"
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'self'; script-src 'self'; style-src 'self'; "
+                "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+            )
+            return response
         if (
             not request.client
             or request.client.host not in allowed
@@ -107,4 +131,7 @@ def create_app(queue, token, allowed, runner=None):
             raise HTTPException(404, "not_found")
         return job
 
+    from bridge.web import install_web
+
+    install_web(app, queue, token, runner, Message, Conflict, Full)
     return app

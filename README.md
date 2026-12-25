@@ -2,6 +2,14 @@
 
 Uma API para um sistema de confiança enviar texto ao Codex deste computador e recuperar a resposta por ID. O modo automático usa o login ChatGPT já configurado. O servidor MCP permite atender a mesma fila manualmente pelo Work.
 
+## Painel web em Python
+
+O FastAPI serve o painel em **http://127.0.0.1:18741/**. Envie mensagens, acompanhe o estado e consulte respostas pelo ID. O navegador usa uma sessão local com proteção CSRF. O token da API permanece no servidor.
+
+O painel funciona no mesmo computador que o XAMPP, sem exigir Apache, PHP ou MySQL. O servidor Python precisa permanecer em execução. Para acesso por outros computadores, veja a opção de túnel SSH em [Operação](docs/OPERACAO.md). O túnel do guia atende a API autenticada, e o painel permanece restrito ao loopback.
+
+Após instalar as dependências e autenticar o Codex conforme as instruções abaixo, execute `.\\.venv\\Scripts\\python.exe -m bridge` no PowerShell e abra o endereço do painel. Se a API já estiver ativa, abra a página diretamente. O painel não possui login multiusuário e deve ser usado em uma máquina local confiável.
+
 [Plano estratégico](docs/PLANO.md) · [Operação e servidor dedicado](docs/OPERACAO.md) · [Cliente Python](client.py) · [Testes](tests)
 
 ```mermaid

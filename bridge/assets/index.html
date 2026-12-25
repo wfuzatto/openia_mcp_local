@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Openia Local</title>
+<link rel="stylesheet" href="/ui/assets/style.css">
+<script src="/ui/assets/app.js" defer></script>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">OPENIA · LOCAL</span><h1>Central de pedidos</h1>
+<p>Envie um texto ao Codex e acompanhe o processamento.</p><span id="mode" role="status">Conectando…</span></header>
+<section>
+<h2>Novo pedido</h2>
+<form id="form">
+<label for="message">Mensagem</label>
+<textarea id="message" maxlength="12000" required rows="7" placeholder="Exemplo: resuma este texto em três pontos."></textarea>
+<div class="actions"><small id="count">0 / 12000</small><button id="send" disabled>Enviar pedido</button></div>
+</form>
+</section>
+<section aria-live="polite">
+<h2>Acompanhamento</h2>
+<p id="status">Nenhum pedido enviado nesta sessão.</p>
+<pre id="result" hidden></pre>
+<label for="jobid">Consultar por ID</label>
+<div class="actions"><input id="jobid" placeholder="UUID do pedido" autocomplete="off"><button id="lookup" type="button">Consultar</button></div>
+</section>
+<footer>Uso local · Cada pedido utiliza uma sessão independente do Codex.</footer>
+</main>
+</body>
+</html>

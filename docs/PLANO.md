@@ -1,5 +1,9 @@
 # Plano estratégico de integração
 
+## Interface web entregue
+
+O painel é servido pelo próprio FastAPI e reutiliza a fila SQLite e o processamento Codex. A interface permite enviar textos, acompanhar o estado e consultar respostas por UUID. O piloto é local e pode coexistir com o XAMPP. A publicação para múltiplos usuários permanece condicionada à autenticação e ao controle de acesso por pedido.
+
 ## Decisão e objetivo
 
 O piloto atende um sistema de confiança operado pelo titular da conta no mesmo PC. O objetivo é eliminar a cópia manual de textos entre dois aplicativos. O sistema envia um pedido, mantém seu próprio identificador de negócio e recupera a resposta com o ID da ponte. O primeiro caso de uso recomendado é resumir ou classificar textos já autorizados, com revisão humana antes de qualquer ação de negócio.

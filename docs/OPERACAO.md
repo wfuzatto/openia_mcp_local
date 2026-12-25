@@ -1,5 +1,15 @@
 # Operação do piloto
 
+## Painel web
+
+Com a ponte em execução, abra http://127.0.0.1:18741/ no navegador. O painel envia pedidos, acompanha a execução e consulta resultados por UUID. O endereço usa a porta da ponte, que pode ser alterada com `--port`.
+
+O painel funciona ao lado do XAMPP. O FastAPI serve HTML, CSS e JavaScript. Não é necessário copiar arquivos para `htdocs` ou iniciar o Apache para usar o painel. O serviço Python precisa ficar ativo e o Codex deve estar autenticado. A porta 18741 não conflita com a porta padrão do Apache.
+
+O acesso direto é limitado ao computador local. Qualquer usuário local com acesso ao endereço pode enviar pedidos e consultar IDs conhecidos. Para publicar na internet ou liberar acesso direto pela rede, será necessário implementar autenticação de usuários, autorização por pedido, HTTPS e limites por usuário. O túnel SSH abaixo continua disponível para acesso autorizado à API.
+
+O painel utiliza sessão assinada e proteção CSRF. Não há histórico navegável de todos os pedidos. Guarde o UUID para consultar novamente uma resposta. Uma sessão expirada exige recarregar a página.
+
 ## Inicialização e diagnóstico
 
 Execute os comandos na pasta do repositório. O ambiente de referência é o mesmo usuário que fez login ChatGPT no Codex CLI. O servidor não instala serviços, tarefas agendadas, regras de firewall ou inicialização automática.
