@@ -6,6 +6,7 @@
 <title>Openia Local</title>
 <link rel="stylesheet" href="/ui/assets/style.css">
 <script src="/ui/assets/app.js" defer></script>
+<script src="/ui/assets/history.js" defer></script>
 </head>
 <body>
 <main>
@@ -25,6 +26,12 @@
 <pre id="result" hidden></pre>
 <label for="jobid">Consultar por ID</label>
 <div class="actions"><input id="jobid" placeholder="UUID do pedido" autocomplete="off"><button id="lookup" type="button">Consultar</button></div>
+</section>
+<section>
+<h2>Histórico recente</h2>
+<p>Até 50 pedidos desta instalação.</p>
+<button id="refresh" type="button">Atualizar histórico</button>
+<ul id="history"></ul>
 </section>
 <footer>Uso local · Cada pedido utiliza uma sessão independente do Codex.</footer>
 </main>

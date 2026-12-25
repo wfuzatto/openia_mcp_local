@@ -6,6 +6,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
+from bridge.events_store import enqueue, initialize
+
 BASE = Path(__file__).resolve().parents[1]
 DATA = BASE / ".runtime"
 LEASE = 600
@@ -34,6 +36,7 @@ class Queue:
             updated INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
             ticket TEXT, expires INTEGER, result TEXT, error TEXT)""")
             db.execute("CREATE INDEX IF NOT EXISTS queue_order ON jobs(status,created)")
+            initialize(db)
 
     @contextmanager
     def transaction(self):
@@ -90,6 +93,7 @@ class Queue:
             VALUES (?,?,?,?,'queued',?,?)""",
                 (uid, idem, digest, message, now, now),
             )
+            enqueue(db, uid, now)
             return uid, True
 
     def get(self, uid):
@@ -107,12 +111,25 @@ class Queue:
             self.maintain(db, int(self.clock()))
             return dict(db.execute("SELECT status,count(*) FROM jobs GROUP BY status"))
 
-    def claim(self):
+    def recent(self):
+        with self.transaction() as db:
+            self.maintain(db, int(self.clock()))
+            return [
+                dict(row)
+                for row in db.execute(
+                    "SELECT id,status,created FROM jobs ORDER BY created DESC,rowid DESC LIMIT 50"
+                )
+            ]
+
+    def claim(self, uid=None):
         with self.transaction() as db:
             now = int(self.clock())
             self.maintain(db, now)
-            job = db.execute("""SELECT id,message FROM jobs WHERE status='queued'
-            ORDER BY created,rowid LIMIT 1""").fetchone()
+            job = db.execute(
+                """SELECT id,message FROM jobs WHERE status='queued'
+            AND (? IS NULL OR id=?) ORDER BY created,rowid LIMIT 1""",
+                (uid, uid),
+            ).fetchone()
             if not job:
                 return None
             ticket = secrets.token_urlsafe(24)

@@ -1,7 +1,7 @@
 "use strict";
 const el = id => document.getElementById(id);
 let csrf = "", generation = 0, pending = null;
-const labels = {queued:"Na fila", running:"Processando", done:"ConcluÃ­do", failed:"Falhou"};
+const labels = {queued:"Na fila", running:"Processando", done:"Concluído", failed:"Falhou"};
 async function request(path, options = {}) {
   const res = await fetch(path, {...options, headers:{"X-CSRF-Token":csrf, ...options.headers}, cache:"no-store"});
   if (!res.ok) throw new Error("Erro HTTP " + res.status);
@@ -15,10 +15,11 @@ async function watch(id) {
   try {
     while (current === generation) {
       const job = await request("/ui/jobs/" + encodeURIComponent(id));
-      setStatus((labels[job.status] || job.status) + " Â· " + id);
+      setStatus((labels[job.status] || job.status) + " · " + id);
       if (job.status === "done" || job.status === "failed") {
         el("result").textContent = job.result || job.error || "Sem resposta.";
         el("result").hidden = false;
+        refreshHistory();
         return;
       }
       await new Promise(resolve => setTimeout(resolve, 1500));
@@ -39,16 +40,17 @@ el("form").addEventListener("submit", async event => {
     const job = await request("/ui/jobs", {method:"POST", headers:{"Content-Type":"application/json","Idempotency-Key":pending.key}, body:JSON.stringify({message})});
     pending = null;
     watch(job.id);
-  } catch (err) { setStatus(err.message + ". VocÃª pode tentar novamente."); }
+  } catch (err) { setStatus(err.message + ". Você pode tentar novamente."); }
   finally { el("send").disabled = false; }
 });
 el("lookup").addEventListener("click", () => {
   const id = el("jobid").value.trim();
   if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) watch(id);
-  else setStatus("Informe um UUID vÃ¡lido.");
+  else setStatus("Informe um UUID válido.");
 });
 request("/ui/session").then(session => {
   csrf = session.csrf;
-  el("mode").textContent = session.mode === "automatic" ? "Modo automÃ¡tico" : "Modo Work assistido";
+  el("mode").textContent = session.mode === "automatic" ? "Modo automático" : "Modo Work assistido";
   el("send").disabled = false;
-}).catch(() => { el("mode").textContent = "Falha na conexÃ£o. Recarregue a pÃ¡gina."; });
+  refreshHistory();
+}).catch(() => { el("mode").textContent = "Falha na conexão. Recarregue a página."; });

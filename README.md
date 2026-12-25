@@ -1,5 +1,9 @@
 # Openia MCP Local
 
+**Versão v1 (1.0.0)** · [Integração com Dots e MCP Events](docs/DOT_V1.md)
+
+O painel inclui histórico dos 50 pedidos recentes. O endpoint opcional para Dots oferece assinaturas MCP Events com OAuth e entrega HTTPS. A homologação com um Dot real requer configuração do workspace e infraestrutura de identidade.
+
 Uma API para um sistema de confiança enviar texto ao Codex deste computador e recuperar a resposta por ID. O modo automático usa o login ChatGPT já configurado. O servidor MCP permite atender a mesma fila manualmente pelo Work.
 
 ## Painel web em Python

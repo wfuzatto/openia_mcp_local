@@ -34,7 +34,11 @@ def install_web(app, queue, token, runner, message_model, conflict, full):
 
     @app.get("/ui/assets/{name}")
     def asset(name: str, request: Request):
-        types = {"app.js": "text/javascript", "style.css": "text/css"}
+        types = {
+            "app.js": "text/javascript",
+            "history.js": "text/javascript",
+            "style.css": "text/css",
+        }
         if not local_host(request) or name not in types:
             return JSONResponse({"detail": "not_found"}, 404)
         return FileResponse(ASSETS / name, media_type=types[name])
@@ -73,6 +77,12 @@ def install_web(app, queue, token, runner, message_model, conflict, full):
             return JSONResponse({"detail": "forbidden"}, 403)
         job = queue.get(str(uid))
         return job or JSONResponse({"detail": "not_found"}, 404)
+
+    @app.get("/ui/history")
+    def history(request: Request):
+        if not permitted(request):
+            return JSONResponse({"detail": "forbidden"}, 403)
+        return {"jobs": queue.recent()}
 
 
 def local_host(request):

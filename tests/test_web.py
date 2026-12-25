@@ -30,6 +30,8 @@ def test_local_web_flow(tmp_path):
         res = client.post("/ui/jobs", headers=headers, json={"message": "Olá"})
         assert res.status_code == 202
         uid = res.json()["id"]
+        assert client.get("/ui/history").status_code == 403
+        assert client.get("/ui/history", headers=headers).json()["jobs"][0]["id"] == uid
         assert (
             client.post(
                 "/ui/jobs", headers=headers, json={"message": "Olá"}
