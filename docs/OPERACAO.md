@@ -8,7 +8,7 @@ O painel funciona ao lado do XAMPP. O FastAPI serve HTML, CSS e JavaScript. Não
 
 O acesso direto é limitado ao computador local. Qualquer usuário local com acesso ao endereço pode enviar pedidos e consultar IDs conhecidos. Para publicar na internet ou liberar acesso direto pela rede, será necessário implementar autenticação de usuários, autorização por pedido, HTTPS e limites por usuário. O túnel SSH abaixo continua disponível para acesso autorizado à API.
 
-O painel utiliza sessão assinada e proteção CSRF. Não há histórico navegável de todos os pedidos. Guarde o UUID para consultar novamente uma resposta. Uma sessão expirada exige recarregar a página.
+O painel utiliza sessão assinada e proteção CSRF. O histórico mostra os 50 pedidos mais recentes. Guarde o UUID para consultar uma resposta ainda retida no banco. Uma sessão expirada exige recarregar a página.
 
 ## Inicialização e diagnóstico
 

@@ -16,4 +16,6 @@ async function refreshHistory() {
     if (!data.jobs.length) list.textContent = "Nenhum pedido registrado.";
   } catch (err) { setStatus(err.message); }
 }
-el("refresh").addEventListener("click", refreshHistory);
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("refresh").addEventListener("click", refreshHistory);
+});
