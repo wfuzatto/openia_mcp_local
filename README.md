@@ -37,6 +37,8 @@ codex login status
 
 Mantenha o terminal aberto. Para encerrar normalmente, use Ctrl+C. Em outro PowerShell na mesma pasta, execute o cliente. Ele envia o texto, mostra o ID e consulta a resposta.
 
+O atalho Windows `./piloto.ps1 -Acao Iniciar` também inicia a API e procura o executável no aplicativo desktop se ele estiver fora do PATH. Use `./piloto.ps1 -Acao Estado` para consultar a saúde e `./piloto.ps1 -Acao Testar -Mensagem "Responda apenas OK"` para um teste real.
+
 ```powershell
 .\.venv\Scripts\python.exe client.py --key pedido-001 "Calcule 31 + 16. Responda só com o número."
 ```
